@@ -1,0 +1,177 @@
+/* Tokens for robo7o.com. The house (ROBO7O itself) is a warm near-black with pale ink.
+ * Each product room swaps the same token names for that product's own brand colours,
+ * read from the products' repos and live sites (NutriTrack and NutriData tokens.css,
+ * Pantao tailwind.config.js, YearsTell's live stylesheet). */
+
+@font-face {
+  font-family: "Hepta Slab";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("./fonts/hepta-slab-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("./fonts/hanken-grotesk-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("./fonts/jetbrains-mono-latin.woff2") format("woff2");
+}
+
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display: clamp(2.375rem, 4.2vw + 0.5rem, 4.5rem);
+  --text-display-s: clamp(2.25rem, 3.2vw + 0.5rem, 3.5rem);
+  --text-section: clamp(2rem, 3.4vw + 0.5rem, 3.75rem);
+  --text-figure: clamp(1.75rem, 4.2vw + 0.75rem, 4.5rem);
+  --text-room: clamp(2.5rem, 6vw + 0.5rem, 6rem);
+  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --text-door: clamp(1.125rem, 1.2vw + 0.5rem, 1.5625rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --nav-h: 72px;
+  /* A pinned room is one screen below the nav; its spacing follows the screen's height. */
+  --pane: calc(100dvh - var(--nav-h)); --pane-pad: clamp(1.5rem, 5dvh, 3.5rem); --pane-gap: clamp(1rem, 4dvh, 2.5rem); --pane-step: clamp(0.75rem, 2.6dvh, 1.5rem); --pane-dwell: 45dvh;
+  --door-pad: clamp(16px, 1.7vw, 24px);
+  --radius-card: 14px; --radius-door: 20px; --radius-room: 28px; --radius-pill: 999px; --radius-input: 10px; --radius-focus: 3px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.015em;
+
+  --font-display: "Hepta Slab", ui-serif, Georgia, serif;
+  --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "JetBrains Mono", ui-monospace, "Cascadia Mono", monospace;
+
+  /* The house: ROBO7O itself. */
+  --house-paper: oklch(17% 0.008 55);
+  --house-paper-2: oklch(21% 0.009 55);
+  --house-paper-3: oklch(26% 0.010 55);
+  --house-ink: oklch(95% 0.010 75);
+  --house-ink-2: oklch(84% 0.012 70);
+  --house-muted: oklch(72% 0.012 65);
+  --house-rule: oklch(34% 0.010 55);
+  --house-accent: oklch(95% 0.010 75);
+
+  /* NutriTrack: paper, ink and coral. */
+  --nt-paper: oklch(96.9% 0.006 60);
+  --nt-paper-2: oklch(94.6% 0.008 61);
+  --nt-paper-3: oklch(91% 0.010 60);
+  --nt-ink: oklch(22% 0.010 39);
+  --nt-ink-2: oklch(36% 0.012 40);
+  --nt-muted: oklch(46% 0.012 45);
+  --nt-rule: oklch(85% 0.010 55);
+  --nt-accent: oklch(54% 0.164 29);
+
+  /* Pantao: blush, cream, plum and leaf. */
+  --pt-paper: oklch(93.2% 0.039 51);
+  --pt-paper-2: oklch(97.4% 0.016 59);
+  --pt-paper-3: oklch(99% 0.007 68);
+  --pt-ink: oklch(23.4% 0.046 352);
+  --pt-ink-2: oklch(38.1% 0.062 2);
+  --pt-muted: oklch(40% 0.058 2);
+  --pt-rule: oklch(84% 0.045 45);
+  --pt-accent: oklch(47.5% 0.100 148);
+  --pt-peach: oklch(81.3% 0.149 77);
+
+  /* NutriData: the shared coral, drenched, with the ink of its code panels. */
+  --nd-paper: oklch(74% 0.125 30);
+  --nd-paper-2: oklch(79% 0.105 32);
+  --nd-paper-3: oklch(22% 0.010 39);
+  --nd-ink: oklch(22% 0.010 39);
+  --nd-ink-2: oklch(27% 0.020 35);
+  --nd-muted: oklch(27% 0.020 35);
+  --nd-rule: oklch(62% 0.130 30);
+  --nd-accent: oklch(22% 0.010 39);
+  --nd-code-ink: oklch(96.9% 0.006 60);
+  --nd-code-dim: oklch(78% 0.012 60);
+  --nd-code-key: oklch(80% 0.105 32);
+
+  /* YearsTell: its dark blue sheet, pale ink and coral pencil. */
+  --yt-paper: oklch(28.5% 0.070 256);
+  --yt-paper-2: oklch(31.7% 0.079 256);
+  --yt-paper-3: oklch(35.1% 0.095 257);
+  --yt-ink: oklch(96.5% 0.011 252);
+  --yt-ink-2: oklch(88% 0.020 252);
+  --yt-muted: oklch(80% 0.030 252);
+  --yt-rule: oklch(44% 0.080 256);
+  --yt-accent: oklch(76.6% 0.140 32);
+  --yt-sky: oklch(71.7% 0.051 254);
+
+  /* Live roles. The house is the default world. */
+  --color-paper: var(--house-paper); --color-paper-2: var(--house-paper-2); --color-paper-3: var(--house-paper-3);
+  --color-ink: var(--house-ink); --color-ink-2: var(--house-ink-2); --color-muted: var(--house-muted);
+  --color-rule: var(--house-rule);
+  --color-accent: var(--house-accent); --color-accent-ink: var(--house-paper); --color-focus: var(--house-ink);
+
+  /* The nav is the house frame and never changes its ground. Only its marker (the 7 in the
+   * wordmark and the line under the current product) takes the colour of the room below it;
+   * script sets data-room on <html>, and without script it keeps the house grey. */
+  --nav-accent: var(--house-muted);
+}
+
+[data-world="nutritrack"] {
+  --color-paper: var(--nt-paper); --color-paper-2: var(--nt-paper-2); --color-paper-3: var(--nt-paper-3);
+  --color-ink: var(--nt-ink); --color-ink-2: var(--nt-ink-2); --color-muted: var(--nt-muted);
+  --color-rule: var(--nt-rule);
+  --color-accent: var(--nt-accent); --color-accent-ink: var(--nt-paper); --color-focus: var(--nt-ink);
+}
+[data-world="pantao"] {
+  --color-paper: var(--pt-paper); --color-paper-2: var(--pt-paper-2); --color-paper-3: var(--pt-paper-3);
+  --color-ink: var(--pt-ink); --color-ink-2: var(--pt-ink-2); --color-muted: var(--pt-muted);
+  --color-rule: var(--pt-rule);
+  --color-accent: var(--pt-accent); --color-accent-ink: var(--pt-paper-2); --color-focus: var(--pt-ink);
+}
+[data-world="nutridata"] {
+  --color-paper: var(--nd-paper); --color-paper-2: var(--nd-paper-2); --color-paper-3: var(--nd-paper-3);
+  --color-ink: var(--nd-ink); --color-ink-2: var(--nd-ink-2); --color-muted: var(--nd-muted);
+  --color-rule: var(--nd-rule);
+  --color-accent: var(--nd-accent); --color-accent-ink: var(--nd-paper); --color-focus: var(--nd-ink);
+}
+[data-world="yearstell"] {
+  --color-paper: var(--yt-paper); --color-paper-2: var(--yt-paper-2); --color-paper-3: var(--yt-paper-3);
+  --color-ink: var(--yt-ink); --color-ink-2: var(--yt-ink-2); --color-muted: var(--yt-muted);
+  --color-rule: var(--yt-rule);
+  --color-accent: var(--yt-accent); --color-accent-ink: var(--yt-paper); --color-focus: var(--yt-ink);
+}
+[data-world="house"] {
+  --color-paper: var(--house-paper); --color-paper-2: var(--house-paper-2); --color-paper-3: var(--house-paper-3);
+  --color-ink: var(--house-ink); --color-ink-2: var(--house-ink-2); --color-muted: var(--house-muted);
+  --color-rule: var(--house-rule);
+  --color-accent: var(--house-accent); --color-accent-ink: var(--house-paper); --color-focus: var(--house-ink);
+}
+
+/* The closing index: each row carries its product's colours (on phones always, on computers when pointed at). */
+[data-flood="nutritrack"] { --flood-paper: var(--nt-paper); --flood-ink: var(--nt-ink); --flood-muted: var(--nt-muted); }
+[data-flood="pantao"] { --flood-paper: var(--pt-paper); --flood-ink: var(--pt-ink); --flood-muted: var(--pt-muted); }
+[data-flood="nutridata"] { --flood-paper: var(--nd-paper); --flood-ink: var(--nd-ink); --flood-muted: var(--nd-muted); }
+[data-flood="yearstell"] { --flood-paper: var(--yt-paper); --flood-ink: var(--yt-ink); --flood-muted: var(--yt-muted); }
+
+:root[data-room="nutritrack"] { --nav-accent: var(--nt-paper); }
+:root[data-room="pantao"] { --nav-accent: var(--pt-paper); }
+:root[data-room="nutridata"] { --nav-accent: var(--nd-paper); }
+:root[data-room="yearstell"] { --nav-accent: var(--yt-sky); }
+
+@media (max-width: 60rem) { :root { --nav-h: 64px; --radius-room: 20px; --radius-door: 14px; } }
+
+/* Large monitors. One capped column leaves a big screen mostly empty, so from a 1800 x 1150
+ * window up the whole page steps up together: the type through the root size, the container, its
+ * gaps and the nav here. Each step is the 1440 x 900 page scaled to fit. At 1920 x 1080 nothing changes. */
+@media (min-width: 1800px) and (min-height: 1150px) {
+  :root { font-size: 118.75%; --container: 1710px; --gutter: 76px; --gap-columns: 38px; --nav-h: 84px; --door-pad: 28px; }
+}
+@media (min-width: 2200px) and (min-height: 1300px) {
+  :root { font-size: 143.75%; --container: 2070px; --gutter: 92px; --gap-columns: 46px; --nav-h: 104px; --door-pad: 34px; }
+}
+@media (min-width: 3200px) and (min-height: 1800px) {
+  :root { font-size: 200%; --container: 2880px; --gutter: 128px; --gap-columns: 64px; --nav-h: 128px; --door-pad: 48px; }
+}

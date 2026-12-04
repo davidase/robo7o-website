@@ -11,3 +11,11 @@ Thumbs.db
 
 # Squarespace template (not needed for static hosting)
 squarespace-template/
+
+# Local assistant files and design-tool records (never publish)
+CLAUDE.md
+.claude/
+*.claude.md
+claude*.md
+.claude-*
+.hallmark/
