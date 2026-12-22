@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ROBO7O: TikTok connection</title>
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#14110f">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131314'/%3E%3Cpath fill='%23fff' transform='translate(2 6) scale(0.0520)' d='M0 0H179C204 0 228 11 244 29C261 48 273 71 273 99C273 126 268 147 250 171C237 187 211 205 190 206L282 362L440 58H309L277 0H538L343 376H221L87 148H172C186 148 196 141 202 134C209 126 214 114 214 102C214 90 210 79 200 70C200 70 187 58 174 58H61V316L0 378Z'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="/images/touch-icon.png">
+  <link rel="stylesheet" href="/styles.css?v=3">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="container nav__inner">
+      <a class="brand" href="/" aria-label="ROBO7O, home page">ROBO<span class="brand__7">7</span>O</a>
+      <nav aria-label="Products">
+        <ul class="nav__links">
+          <li class="nav__item--room"><a class="nav__link" href="/#nutritrack">NutriTrack</a></li>
+          <li class="nav__item--room"><a class="nav__link" href="/#pantao">Pantao</a></li>
+          <li class="nav__item--room"><a class="nav__link" href="/#nutridata">NutriData API</a></li>
+          <li class="nav__item--room"><a class="nav__link" href="/#yearstell">YearsTell</a></li>
+          <li class="nav__item--all"><a class="nav__link" href="/#products">Products</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- TikTok sends the owner of an account here with a short-lived code in the address. The page never shows, sends or
+       stores it. /_headers keeps Cloudflare's visitor counter off this page, so the counter does not see it either. -->
+  <main id="main" class="page">
+    <div class="container">
+      <div class="page__head">
+        <h1 class="page__title">TikTok connection</h1>
+        <div class="page__side">
+          <p class="page__lede">TikTok returns to this page after we connect one of our own accounts. Visitors have nothing to do here.</p>
+          <button class="btn copy" type="button" hidden>Copy the address</button>
+          <span class="visually-hidden" role="status"></span>
+        </div>
+      </div>
+
+      <div class="ways">
+        <section aria-labelledby="what">
+          <h2 id="what">What this page is for</h2>
+          <p>We built a tool that publishes our own videos to our own TikTok accounts. TikTok asks for a page on our site to return to once access is given, and this is that page.</p>
+        </section>
+        <section aria-labelledby="keeps">
+          <h2 id="keeps">What it keeps</h2>
+          <p>Nothing. The page stores no information and passes none on. Our <a href="/privacy#social">privacy policy</a> says what the tool does.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>ROBO7O LLC, a US software company.</p>
+      <nav aria-label="Company">
+        <ul class="footer__links"><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul>
+      </nav>
+      <p>&copy; 2025-2026 ROBO7O LLC</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const query = new URLSearchParams(location.search);
+      if (![...query].length) return;
+      const title = document.querySelector('.page__title'), lede = document.querySelector('.page__lede');
+      if (!query.get('code') && !query.get('auth_code')) {
+        title.textContent = 'No access given';
+        lede.textContent = 'TikTok sent no access code. Go back to the publishing tool and press Open TikTok again.';
+        return;
+      }
+      title.textContent = 'TikTok said yes';
+      lede.textContent = 'Paste the whole address of this page into the publishing tool within 10 minutes.';
+      if (!navigator.clipboard) return;
+      const button = document.querySelector('.copy'), says = document.querySelector('[role="status"]'), label = button.textContent;
+      let back;
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        button.style.minWidth = `${button.offsetWidth}px`;
+        let done = 'Copied', aloud = 'Address copied';
+        try { await navigator.clipboard.writeText(location.href); }
+        catch { done = 'Not copied'; aloud = 'Could not copy. Copy the address from the address bar.'; lede.textContent = 'Your browser did not allow copying. Copy the whole address from the address bar instead.'; }
+        button.textContent = done;
+        says.textContent = aloud;
+        clearTimeout(back);
+        back = setTimeout(() => { button.textContent = label; says.textContent = ''; }, 2400);
+      });
+    })();
+  </script>
+</body>
+</html>
