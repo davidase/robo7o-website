@@ -5,7 +5,8 @@
 /* Hallmark · answered F8 · the owner asked for a motion showcase; the pinned rooms are the page's structure and each room moves once */
 /* Hallmark · waive 59 · gaps run 51 to 277px at 1440 and every room is a different full-bleed ground · the change of colour is the break, and Pantao's branch grows out of its room's top edge on purpose */
 /* Hallmark · waive 82 · five peaches, five letters A to E, each with its own colour and face · they are Pantao's own grade scale, so each one says something different and none is a count */
-@import url("./tokens.css?v=2");
+/* Hallmark · waive 58, 78 · privacy.html and terms.html run to 700 words with 25px section heads · they are legal texts, set at reading width beside a list of their sections */
+@import url("./tokens.css?v=3");
 @import url("./base.css");
 
 /* ---------- Page ---------- */
@@ -246,12 +247,55 @@ img { border: 0; }
 .lost__mark { display: none; }
 .lost .index { margin-top: var(--space-xl); }
 
+/* ---------- The company's own pages: contact, privacy, terms ----------
+ * The house alone, headed like the home page: big words, and one sentence beside them. */
+
+.page { padding-block: var(--space-xl) var(--section-gap-s); background: var(--house-paper); color: var(--house-ink); }
+.page__head { display: grid; gap: var(--space-md); container-type: inline-size; }
+.page__title { font-size: var(--text-display); font-weight: 700; line-height: 1.02; letter-spacing: var(--tracking-display); }
+.page__lede { max-width: 34ch; font-size: var(--text-lead); line-height: 1.4; text-wrap: balance; color: var(--house-ink-2); }
+
+/* Contact: the address is the headline. 10.4 is its width in ems with a little air, here and in the computer layout. */
+.write { font-size: min(8vw, 3.25rem); font-size: min(100cqw / 10.4, 4.5rem); }
+.write__to { display: inline-block; margin-block: -0.16em; padding-block: 0.16em; white-space: nowrap; text-decoration-color: var(--house-rule); text-decoration-thickness: 0.05em; text-underline-offset: 0.16em; transition: text-decoration-color var(--dur-short) var(--ease-out); }
+.write__to:hover { text-decoration-color: var(--house-ink); }
+.write__to:focus-visible { outline: 3px solid var(--house-ink); outline-offset: 0.08em; border-radius: var(--radius-focus); }
+/* Pointing at a product gives the 7 its colour, as scrolling does on the home page. */
+body:has(.page--contact [data-flood="nutritrack"]:is(:hover, :focus-visible)) { --nav-accent: var(--nt-paper); }
+body:has(.page--contact [data-flood="pantao"]:is(:hover, :focus-visible)) { --nav-accent: var(--pt-paper); }
+body:has(.page--contact [data-flood="nutridata"]:is(:hover, :focus-visible)) { --nav-accent: var(--nd-paper); }
+body:has(.page--contact [data-flood="yearstell"]:is(:hover, :focus-visible)) { --nav-accent: var(--yt-sky); }
+.copy { margin-top: var(--space-md); }
+.page__sub { margin-top: var(--space-2xl); font-size: var(--text-xl); font-weight: 700; line-height: 1.2; letter-spacing: var(--tracking-display); }
+.page .index { margin-top: var(--space-md); }
+.ways { display: grid; gap: var(--space-xl); margin-top: var(--space-2xl); }
+.ways h2 { margin-bottom: var(--space-sm); font-size: var(--text-lg); font-weight: 700; line-height: 1.2; }
+.ways :is(p, address) { max-width: 46ch; font-style: normal; line-height: 1.6; text-wrap: pretty; color: var(--house-ink-2); }
+.ways a, .doc a { color: var(--house-ink); }
+.ways a:hover, .doc a:hover { text-decoration-thickness: 2px; }
+
+/* Privacy and terms: a date, a list of the sections on computers, and text at reading width. */
+.doc { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--house-rule); }
+.doc__date { color: var(--house-muted); }
+.doc__list { display: none; }
+.doc__text { display: grid; gap: var(--space-xl); min-width: 0; }
+.doc__text section { display: grid; gap: var(--space-sm); scroll-margin-top: var(--space-lg); }
+.doc__text h2 { font-size: var(--text-xl); font-weight: 700; line-height: 1.2; letter-spacing: var(--tracking-display); }
+.doc__text :is(p, ul) { max-width: 62ch; margin: 0; font-size: 1.0625rem; line-height: 1.6; text-wrap: pretty; color: var(--house-ink-2); }
+.doc__text ul { display: grid; gap: var(--space-xs); padding-left: 1.1em; }
+.doc__text ::marker { color: var(--house-muted); }
+/* Browsers that can tell which section is being read mark it in the list. */
+.doc__list { scroll-target-group: auto; }
+
 /* ---------- Footer ---------- */
 
 .footer { padding-block: var(--space-lg); border-top: var(--rule-hair) solid var(--house-rule); background: var(--house-paper); color: var(--house-muted); font-size: var(--text-sm); }
-.footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-xs) var(--space-xl); }
+.footer__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-xl); }
 .footer p { max-width: none; }
 .footer a:hover { color: var(--house-ink); }
+.footer__links { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); margin: 0; padding: 0; list-style: none; }
+.footer__links a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-md); color: var(--house-ink-2); }
+.footer__links a[aria-current="page"] { color: var(--house-ink); text-decoration: none; }
 
 /* High-contrast mode takes backgrounds away. The bars are made of them, so they keep their own colours,
  * and the sheet and the slip get an edge in place of their paper. */
@@ -263,10 +307,16 @@ img { border: 0; }
   .room, .door { border-top: 1px solid CanvasText; }
 }
 
-/* On paper the nav stays on page one, and no picture, chart or card is cut where a page ends. */
+/* On paper the wordmark heads page one, what only works on a screen is left out, link addresses are
+ * written out, and no picture, chart, card or section is cut where a page ends. */
 @media print {
   .nav { position: static; }
-  .diary, .shelf, .answer, .drive, .years, .index__row { break-inside: avoid; }
+  .nav nav, .footer nav, .doc nav, .copy { display: none; }
+  .diary, .shelf, .answer, .drive, .years, .index__row, .doc__text section, .ways section { break-inside: avoid; }
+  .doc__text a[href^="http"]::after { content: " (" attr(href) ")"; }
+  .index { gap: 0; }
+  .index__row { padding: var(--space-sm) 0; background: none; color: var(--house-ink); }
+  .index__kind { color: var(--house-muted); }
 }
 
 /* ---------- Motion that runs by itself ---------- */
@@ -364,6 +414,24 @@ img { border: 0; }
   .lost__mark { --mark: clamp(6.5rem, 11.5vw, 10rem); position: absolute; right: calc(var(--mark) * 0.24); bottom: calc(-1 * var(--space-xl)); display: block; width: auto; height: var(--mark); overflow: visible; }
   .lost__mark path { fill: var(--house-muted); transform: rotate(16deg); transform-origin: 343px 376px; }
 
+  .page { min-height: calc(var(--pane) - 5rem); padding-block: var(--pane-pad) var(--space-3xl); }
+  .page__head { --lede: clamp(13rem, 20vw, 18rem); display: flex; align-items: end; justify-content: space-between; gap: var(--space-xl); }
+  .page__title { flex: 1 1 auto; }
+  .page__lede { padding-bottom: 0.4em; }
+  .page__head > :last-child { flex: 0 0 var(--lede); }
+  .write { font-size: min(5vw, 5.75rem); }
+  @supports (width: 1cqw) { .write { font-size: min((100cqw - var(--space-xl) - var(--lede)) / 10.4, 15svh); } }
+  .copy { margin-top: var(--space-xs); }
+  .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-md); }
+
+  .doc { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gap-columns); padding-top: var(--space-xl); }
+  .doc__side { position: sticky; top: calc(var(--nav-h) + var(--space-xl)); align-self: start; }
+  .doc__list { display: grid; justify-items: start; margin: var(--space-md) 0 0; padding: 0; list-style: none; }
+  .doc__list a { display: inline-flex; align-items: center; min-height: 44px; color: var(--house-muted); text-decoration: none; transition: color var(--dur-short) var(--ease-out); }
+  .doc__list a:hover { color: var(--house-ink); text-decoration: underline; }
+  .doc__list a:target-current { color: var(--house-ink); }
+  .doc__text section { scroll-margin-top: var(--space-xl); }
+
   .index { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
   .index__name { font-size: var(--text-3xl); }
 }
@@ -384,6 +452,9 @@ img { border: 0; }
   .index__kind { color: var(--house-muted); transition: color var(--dur-short) var(--ease-out); }
   .index__row:hover .index__kind, .index__row:focus-visible .index__kind { color: var(--flood-muted); }
   .index__site { margin-top: 0; justify-self: end; text-decoration: none; }
+  /* The same columns as the rows above. */
+  .ways { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); column-gap: var(--gap-columns); }
+  .ways > :last-child { grid-column: span 2; }
 }
 
 /* ---------- The pinned rooms: each world slides up over the last ----------

@@ -194,3 +194,12 @@
 @media (min-width: 3200px) and (min-height: 1800px) {
   :root { font-size: 200%; --container: 2880px; --gutter: 128px; --gap-columns: 64px; --nav-h: 128px; --door-pad: 48px; }
 }
+
+/* On paper the house turns over: dark ink on white, so a printed policy is easy to read. */
+@media print {
+  :root {
+    --house-paper: oklch(100% 0 0); --house-paper-2: oklch(97% 0.004 60); --house-paper-3: oklch(94% 0.006 60);
+    --house-ink: oklch(18% 0.008 55); --house-ink-2: oklch(27% 0.010 55); --house-muted: oklch(42% 0.012 55); --house-rule: oklch(76% 0.010 60);
+    --house-accent: oklch(18% 0.008 55);
+  }
+}
