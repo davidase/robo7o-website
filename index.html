@@ -3,15 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ROBO7O: four software products of our own</title>
-  <meta name="description" content="ROBO7O LLC is a US software company that designs, builds and runs its own products: NutriTrack, Pantao, NutriData API and YearsTell.">
+  <title>ROBO7O: straight answers about food and cars</title>
+  <meta name="description" content="ROBO7O is a US software company. We turn public data into four products you can use today: NutriTrack, Pantao, NutriData API and YearsTell.">
   <meta name="theme-color" content="#14110f">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ROBO7O">
   <meta property="og:url" content="https://robo7o.com/">
-  <meta property="og:title" content="ROBO7O: four software products of our own">
-  <meta property="og:description" content="A US software company with four products of its own: NutriTrack, Pantao, NutriData API and YearsTell.">
+  <meta property="og:title" content="Straight answers about food and cars.">
+  <meta property="og:description" content="ROBO7O is a US software company. We turn public data into four products you can use today.">
+  <meta property="og:image" content="https://robo7o.com/images/share.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Straight answers about food and cars. Four cards below: NutriTrack, Pantao, NutriData API and YearsTell.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://robo7o.com/">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314110f'/%3E%3Cpath d='M9 8h14v4l-6.5 13h-4.6l6.4-13H12.5v3H9z' fill='%23f3efe9'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="images/touch-icon.png">
   <link rel="preload" href="tokens.css" as="style">
   <link rel="preload" href="base.css" as="style">
   <link rel="stylesheet" href="styles.css">
@@ -39,36 +48,65 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container">
         <div class="hero__head">
-          <h1 class="hero__title" id="hero-title" data-enter style="--i: 0">Four products we design, build and run.</h1>
-          <p class="hero__lede" data-enter style="--i: 1">ROBO7O LLC is a US software company, and all four are live.</p>
+          <h1 class="hero__title" id="hero-title" data-enter style="--i: 0">Straight answers about food and cars.</h1>
+          <p class="hero__lede" data-enter style="--i: 1">ROBO7O is a US software company. We turn public data into four products you can use today.</p>
         </div>
         <ul class="doors">
           <li data-enter style="--i: 2">
-            <a class="door" data-world="nutritrack" href="#nutritrack">
+            <a class="door door--nutritrack" data-world="nutritrack" href="#nutritrack">
               <span class="door__name">NutriTrack</span>
               <span class="door__kind">Nutrition tracking app</span>
-              <span class="door__screen"><img src="images/door-nutritrack.webp" width="780" height="940" alt="NutriTrack&rsquo;s home screen: Track nutrition without the complexity." fetchpriority="high"></span>
+              <span class="door__art" aria-hidden="true">
+                <span class="today">
+                  <span class="today__head"><span class="today__title">Today</span><span class="today__share">22% of goal</span></span>
+                  <span class="today__total"><span class="today__kcal">436</span><span class="today__goal"><span>of 2,000 </span>kcal</span></span>
+                  <span class="meter meter--kcal"><span style="--v: 0.218"></span></span>
+                  <span class="today__macros">
+                    <span><span class="today__grams">40 g</span>Protein<span class="meter meter--protein"><span style="--v: 0.267"></span></span></span>
+                    <span><span class="today__grams">56 g</span>Carbs<span class="meter meter--carbs"><span style="--v: 0.224"></span></span></span>
+                    <span><span class="today__grams">7 g</span>Fat<span class="meter meter--fat"><span style="--v: 0.108"></span></span></span>
+                  </span>
+                </span>
+                <span class="slip"><span class="slip__food">Steamed Broccoli</span><span class="slip__what">55 kcal, Fresh</span><span class="slip__stamp">Logged</span></span>
+              </span>
             </a>
           </li>
           <li data-enter style="--i: 3">
-            <a class="door" data-world="pantao" href="#pantao">
+            <a class="door door--pantao" data-world="pantao" href="#pantao">
               <span class="door__name">Pantao</span>
               <span class="door__kind">Free food guide</span>
-              <span class="door__screen"><img src="images/door-pantao.webp" width="780" height="940" alt="Pantao&rsquo;s home screen, with its grade scale of five peaches from A to E." fetchpriority="high"></span>
+              <span class="door__art" aria-hidden="true">
+                <img class="door__branch" src="images/branch.svg" width="1600" height="190" alt="">
+                <span class="door__string"></span>
+                <span class="peach"><img src="images/peach-a.svg" width="200" height="200" alt="" fetchpriority="high"><span class="tag tag--a">A</span></span>
+              </span>
             </a>
           </li>
           <li data-enter style="--i: 4">
-            <a class="door" data-world="nutridata" href="#nutridata">
+            <a class="door door--nutridata" data-world="nutridata" href="#nutridata">
               <span class="door__name">NutriData API</span>
               <span class="door__kind">Food data for developers</span>
-              <span class="door__screen"><img src="images/door-nutridata.webp" width="780" height="940" alt="NutriData&rsquo;s home screen: Nutrition data for 3.9 million foods, in one API." fetchpriority="high"></span>
+              <span class="door__art" aria-hidden="true">
+                <code class="door__code"><span class="code__ok">200 OK</span>{
+  <span class="code__key">"description"</span>: "Nutella",
+  <span class="code__key">"brandOwner"</span>: "Ferrero",
+  <span class="code__key">"dataSource"</span>: "OFF",
+  <span class="code__key">"nutriscoreGrade"</span>: "e",
+  <span class="code__key">"novaGroup"</span>: 4,
+  <span class="code__key">"allergens"</span>: ["en:milk", "en:nuts",
+    "en:soybeans"],
+  <span class="code__key">"nutrients"</span>: [ ... ]
+}</code>
+              </span>
             </a>
           </li>
           <li data-enter style="--i: 5">
-            <a class="door" data-world="yearstell" href="#yearstell">
+            <a class="door door--yearstell" data-world="yearstell" href="#yearstell">
               <span class="door__name">YearsTell</span>
               <span class="door__kind">Used-car research</span>
-              <span class="door__screen"><img src="images/door-yearstell.webp" width="780" height="940" alt="YearsTell&rsquo;s home screen: The same car, a good buy one year and a bad one the next." fetchpriority="high"></span>
+              <span class="door__art" aria-hidden="true">
+                <img src="images/car-door.webp" width="900" height="600" alt="" fetchpriority="high">
+              </span>
             </a>
           </li>
         </ul>
@@ -79,35 +117,59 @@
     <section class="room room--nutritrack" data-world="nutritrack" aria-labelledby="nutritrack-title">
       <div class="container room__inner">
         <div class="room__text">
-          <h2 class="room__name" id="nutritrack-title" data-part="1">NutriTrack</h2>
-          <p class="room__line" data-part="2">A nutrition tracking app built around your whole diet.</p>
-          <ul class="room__facts" data-part="3">
+          <h2 class="room__name" id="nutritrack-title">NutriTrack</h2>
+          <p class="room__line">A nutrition tracking app built around your whole diet.</p>
+          <ul class="room__facts">
             <li>Search for a food, or describe your meal in your own words.</li>
             <li>Built on USDA FoodData Central and Open Food Facts.</li>
             <li>Free to start.</li>
           </ul>
-          <a class="btn btn--line" href="https://nutritrack.me" data-part="4">Open nutritrack.me</a>
+          <a class="btn" href="https://nutritrack.me">Open nutritrack.me</a>
         </div>
-        <figure class="room__shot">
-          <img src="images/nutritrack-today.webp" width="1240" height="1410" loading="lazy" alt="NutriTrack&rsquo;s Today card: 436 of 2,000 kcal, with protein, carbs, fat and the day&rsquo;s meals.">
-        </figure>
+        <div class="diary" role="img" aria-label="A day in NutriTrack. Steamed broccoli, 55 kcal, is logged, and the day&rsquo;s total climbs from 381 to 436 of 2,000 kcal.">
+          <div class="today">
+            <div class="today__head"><span class="today__title">Today</span><span><span data-count="share">22</span>% of goal</span></div>
+            <div class="today__total"><span class="today__kcal" data-count="kcal">436</span><span class="today__goal">of 2,000 kcal</span></div>
+            <div class="meter meter--kcal"><span style="--v: 0.218" data-was="0.1905"></span></div>
+            <div class="today__macros">
+              <div><span class="today__grams"><span data-count="protein">40</span> g</span>Protein<div class="meter meter--protein"><span style="--v: 0.267" data-was="0.24"></span></div></div>
+              <div><span class="today__grams"><span data-count="carbs">56</span> g</span>Carbs<div class="meter meter--carbs"><span style="--v: 0.224" data-was="0.18"></span></div></div>
+              <div><span class="today__grams"><span data-count="fat">7</span> g</span>Fat<div class="meter meter--fat"><span style="--v: 0.108" data-was="0.092"></span></div></div>
+            </div>
+            <div class="today__row today__row--head"><span>Today&rsquo;s meals</span><span>kcal</span><span>Protein</span><span>Carbs</span></div>
+            <div class="today__row"><span>Grilled Chicken Breast<small>Generic</small></span><span>165</span><span>31g</span><span>0g</span></div>
+            <div class="today__row"><span>Brown Rice<small>Uncle Ben&rsquo;s</small></span><span>216</span><span>5g</span><span>45g</span></div>
+            <div class="today__row today__row--new"><span>Steamed Broccoli<small>Fresh</small></span><span>55</span><span>4g</span><span>11g</span></div>
+          </div>
+          <div class="slip"><span class="slip__food">Steamed Broccoli</span><span>55 kcal, Fresh</span><span class="slip__stamp">Logged</span></div>
+        </div>
       </div>
     </section>
 
     <span class="mark" id="pantao" data-room-mark="pantao"></span>
     <section class="room room--pantao" data-world="pantao" aria-labelledby="pantao-title">
+      <div class="sky" role="img" aria-label="Peaches on a branch, one for every grade from A to E. A is golden. The brown E peach has dropped off.">
+        <img class="sky__branch" src="images/branch.svg" width="1600" height="190" alt="">
+        <span class="hang hang--a"><span class="hang__string"></span><span class="peach"><img src="images/peach-a.svg" width="200" height="200" alt=""><span class="tag tag--a">A</span></span></span>
+        <span class="hang hang--b"><span class="hang__string"></span><span class="peach"><img src="images/peach-b.svg" width="200" height="200" alt=""><span class="tag tag--b">B</span></span></span>
+        <span class="hang hang--c"><span class="hang__string"></span><span class="peach"><img src="images/peach-c.svg" width="200" height="200" alt=""><span class="tag tag--c">C</span></span></span>
+        <span class="hang hang--d"><span class="hang__string"></span><span class="peach"><img src="images/peach-d.svg" width="200" height="200" alt=""><span class="tag tag--d">D</span></span></span>
+        <span class="hang hang--e"><span class="hang__string"></span><span class="peach"><img src="images/peach-e.svg" width="200" height="200" alt=""><span class="tag tag--e">E</span></span></span>
+      </div>
       <div class="container room__inner">
         <div class="room__text">
-          <h2 class="room__name" id="pantao-title" data-part="1">Pantao</h2>
-          <p class="room__line" data-part="2">A free, AI-driven food guide that tells shoppers what&rsquo;s really in a product, how it rates, and what better choices and recalls they should know about.</p>
-          <p class="room__note" data-part="3">No account and no ads, in eight languages.</p>
-          <a class="btn btn--line" href="https://pantao.app" data-part="4">Open pantao.app</a>
+          <h2 class="room__name" id="pantao-title">Pantao</h2>
+          <p class="room__line">A free, AI-driven food guide that tells shoppers what&rsquo;s really in a product, how it rates, and what better choices and recalls they should know about.</p>
+          <p class="room__note">No account and no ads, in eight languages.</p>
+          <a class="btn" href="https://pantao.app">Open pantao.app</a>
         </div>
-        <ul class="screens" aria-label="Three screens of Pantao">
-          <li><img src="images/pantao-home.webp" width="720" height="1280" loading="lazy" alt="Pantao&rsquo;s home screen, with its five grades from A to E."></li>
-          <li><img src="images/pantao-grade.webp" width="720" height="1280" loading="lazy" alt="A product page in Pantao: a hazelnut spread graded E, an occasional treat."></li>
-          <li><img src="images/pantao-scale.webp" width="720" height="1280" loading="lazy" alt="Pantao&rsquo;s grade scale explained, one peach for each grade."></li>
-        </ul>
+        <figure class="shelf">
+          <div class="shelf__goods">
+            <img class="shelf__jar" src="images/nutella.webp" width="377" height="470" loading="lazy" alt="A jar of Nutella.">
+            <span class="peach shelf__peach" role="img" aria-label="The brown E peach, beside the jar."><img src="images/peach-e.svg" width="200" height="200" alt=""><img class="peach__sigh" src="images/peach-e-sigh.svg" width="200" height="200" alt=""><span class="tag tag--e">E</span></span>
+          </div>
+          <figcaption class="shelf__verdict">Nutella got an overripe peach. It&rsquo;s 56% sugar.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -115,26 +177,23 @@
     <section class="room room--nutridata" data-world="nutridata" aria-labelledby="nutridata-title">
       <div class="container room__inner">
         <div class="room__text">
-          <h2 class="room__name" id="nutridata-title" data-part="1">NutriData API</h2>
-          <p class="room__line" data-part="2">A food and nutrition data platform for developers, with millions of foods and barcodes from USDA and Open Food Facts, kept in sync.</p>
-          <a class="btn btn--line" href="https://developers.nutritrack.me/docs" data-part="3">Read the API docs</a>
+          <h2 class="room__name" id="nutridata-title">NutriData API</h2>
+          <p class="room__line">A food and nutrition data platform for developers, with millions of foods and barcodes from USDA and Open Food Facts, kept in sync.</p>
+          <a class="btn" href="https://developers.nutritrack.me/docs">Read the API docs</a>
         </div>
-        <figure class="call" aria-label="One request to the NutriData API and what comes back">
-          <pre class="call__code"><code><span class="call__verb">GET</span> /api/v1/foods/barcode/3017620422003
-<span class="call__dim">X-API-Key: nd_your_key_here</span>
-
-<span class="call__verb">200 OK</span>
-<span class="call__key">"description"</span>: "Nutella",
-<span class="call__key">"brandOwner"</span>: "Ferrero",
-<span class="call__key">"dataSource"</span>: "OFF",
-<span class="call__key">"nutriscoreGrade"</span>: "e",
-<span class="call__key">"novaGroup"</span>: 3,
-<span class="call__key">"nutrients"</span>: [ ... ]</code></pre>
+        <figure class="call" aria-label="One request to the NutriData API, and what comes back">
+          <div class="ask">
+            <code class="ask__line"><span class="ask__verb">GET</span> <span class="ask__path">/api/v1/foods/<wbr>barcode/3017620422003</span></code>
+            <code class="ask__key">X-API-Key: nd_your_key_here</code>
+          </div>
+          <div class="answer">
+            <code class="answer__code"><span class="code__ok">200 OK</span><span>{</span><span>  <span class="code__key">"description"</span>: "Nutella",</span><span>  <span class="code__key">"brandOwner"</span>: "Ferrero",</span><span>  <span class="code__key">"dataSource"</span>: "OFF",</span><span>  <span class="code__key">"nutriscoreGrade"</span>: "e",</span><span>  <span class="code__key">"novaGroup"</span>: 4,</span><span>  <span class="code__key">"allergens"</span>: ["en:milk", "en:nuts",</span><span>    "en:soybeans"],</span><span>  <span class="code__key">"nutrients"</span>: [ ... ]</span><span>}</span></code>
+          </div>
         </figure>
         <dl class="figures">
-          <div data-part="4"><dt>foods with nutrition data</dt><dd class="num">3.9M+</dd></div>
-          <div data-part="5"><dt>barcodes</dt><dd class="num">4.5M+</dd></div>
-          <div data-part="6"><dt>nutrients</dt><dd class="num">258</dd></div>
+          <div><dt>foods with nutrition data</dt><dd class="num">3.9M+</dd></div>
+          <div><dt>barcodes</dt><dd class="num">4.5M+</dd></div>
+          <div><dt>nutrients</dt><dd class="num">258</dd></div>
         </dl>
       </div>
     </section>
@@ -143,15 +202,34 @@
     <section class="room room--yearstell" data-world="yearstell" aria-labelledby="yearstell-title">
       <div class="container room__inner">
         <div class="room__text">
-          <h2 class="room__name" id="yearstell-title" data-part="1">YearsTell</h2>
-          <p class="room__line" data-part="2">AI-assisted research that helps people make big purchase decisions with confidence, starting with used cars, in English and Spanish.</p>
-          <a class="btn btn--line" href="https://yearstell.com" data-part="3">Open yearstell.com</a>
+          <h2 class="room__name" id="yearstell-title">YearsTell</h2>
+          <p class="room__line">AI-assisted research that helps people make big purchase decisions with confidence, starting with used cars, in English and Spanish.</p>
+          <a class="btn" href="https://yearstell.com">Open yearstell.com</a>
         </div>
-        <figure class="room__shot">
-          <picture>
-            <source media="(max-width: 879px)" srcset="images/yearstell-chart-phone.webp" width="780" height="780">
-            <img src="images/yearstell-chart.webp" width="1190" height="839" loading="lazy" alt="A YearsTell chart for one car model: one bar for each model year, with the typical year marked.">
-          </picture>
+        <div class="drive" role="img" aria-label="YearsTell&rsquo;s design drawing of a Toyota RAV4.">
+          <img class="drive__still" src="images/car.webp" width="1500" height="1000" loading="lazy" alt="">
+          <canvas class="drive__live"></canvas>
+        </div>
+        <figure class="years">
+          <figcaption class="years__title">Toyota RAV4, owner complaints by model year</figcaption>
+          <div class="years__bars" role="img" aria-label="Sixteen model years, 2008 to 2023. The 2014 drew the fewest complaints and the 2019 the most.">
+            <span class="year" style="--v: 0.82"><span class="year__bar"></span><span class="year__name">2008</span></span>
+            <span class="year" style="--v: 0.94"><span class="year__bar"></span><span class="year__name">2009</span></span>
+            <span class="year" style="--v: 0.86"><span class="year__bar"></span><span class="year__name">2010</span></span>
+            <span class="year" style="--v: 0.40"><span class="year__bar"></span><span class="year__name">2011</span></span>
+            <span class="year" style="--v: 0.51"><span class="year__bar"></span><span class="year__name">2012</span></span>
+            <span class="year" style="--v: 0.49"><span class="year__bar"></span><span class="year__name">2013</span></span>
+            <span class="year year--low" style="--v: 0.15"><span class="year__bar"></span><span class="year__name">2014</span><span class="year__flag">Fewest <span>complaints</span></span></span>
+            <span class="year" style="--v: 0.28"><span class="year__bar"></span><span class="year__name">2015</span></span>
+            <span class="year" style="--v: 0.32"><span class="year__bar"></span><span class="year__name">2016</span></span>
+            <span class="year" style="--v: 0.29"><span class="year__bar"></span><span class="year__name">2017</span></span>
+            <span class="year" style="--v: 0.29"><span class="year__bar"></span><span class="year__name">2018</span></span>
+            <span class="year year--high" style="--v: 0.98"><span class="year__bar"></span><span class="year__name">2019</span><span class="year__flag">Most <span>complaints</span></span></span>
+            <span class="year" style="--v: 0.56"><span class="year__bar"></span><span class="year__name">2020</span></span>
+            <span class="year" style="--v: 0.45"><span class="year__bar"></span><span class="year__name">2021</span></span>
+            <span class="year" style="--v: 0.21"><span class="year__bar"></span><span class="year__name">2022</span></span>
+            <span class="year" style="--v: 0.33"><span class="year__bar"></span><span class="year__name">2023</span></span>
+          </div>
         </figure>
       </div>
     </section>
@@ -173,7 +251,7 @@
   <footer class="footer">
     <div class="container footer__inner">
       <p>ROBO7O LLC, a US software company.</p>
-      <p>Product photo in the Pantao screen: Open Food Facts contributors.</p>
+      <p>Jar photo: Open Food Facts contributors, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license">CC BY-SA 3.0</a>, background removed.</p>
       <p>&copy; 2025-2026 ROBO7O LLC</p>
     </div>
   </footer>
